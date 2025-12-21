@@ -1,0 +1,237 @@
+/* Reset & base */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+.admin-dashboard {
+  min-height: 100vh;
+}
+
+/* Navbar */
+.admin-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0a3d62;
+  color: white;
+  padding: 12px 20px;
+  position: relative;
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links li {
+  cursor: pointer;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger .bar {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+}
+
+/* Buttons */
+.logout-btn {
+  padding: 6px 12px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #c0392b;
+}
+
+/* Main content */
+.main-content {
+  padding: 20px;
+  space-y: 20px;
+}
+
+/* Statistiques */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card .icon {
+  font-size: 1.8rem;
+  color: #0a3d62;
+}
+
+.stat-card .value {
+  font-weight: bold;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+/* Buttons actions tableau */
+.validate-btn {
+  background-color: #2ecc71;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.refuse-btn {
+  background-color: #e74c3c;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Status colors */
+.text-green { color: #2ecc71; font-weight: bold; }
+.text-red { color: #e74c3c; font-weight: bold; }
+.text-yellow { color: #f1c40f; font-weight: bold; }
+
+/* Quick actions */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.action-btn {
+  background-color: #0a3d62;
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background-color: #144b7a;
+}
+
+/* Footer */
+.admin-footer {
+  background-color: #0a3d62;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+/* Responsive Mobile */
+@media screen and (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background-color: #0a3d62;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-actions { display: none; }
+
+  /* Tables mobile */
+  .chauffeurs-table, .courses-table,
+  .chauffeurs-table thead, .courses-table thead,
+  .chauffeurs-table tbody, .courses-table tbody,
+  .chauffeurs-table tr, .courses-table tr,
+  .chauffeurs-table th, .courses-table th,
+  .chauffeurs-table td, .courses-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .chauffeurs-table thead, .courses-table thead {
+    display: none;
+  }
+
+  .chauffeurs-table tr, .courses-table tr {
+    margin-bottom: 15px;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .chauffeurs-table td, .courses-table td {
+    display: flex;
+    justify-content: space-between;
+    border: none;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .chauffeurs-table td:last-child, .courses-table td:last-child {
+    border-bottom: none;
+  }
+
+  .chauffeurs-table td::before, .courses-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    margin-right: 10px;
+  }
+}
